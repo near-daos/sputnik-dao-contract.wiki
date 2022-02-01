@@ -1,6 +1,10 @@
 ## Registry
 * [ ] Registry of all DAO factories (See notes below)
-* [ ] Release Data:
+* [ ] Registry of DAO Preferences (Optional)
+  * [ ] account_id - the DAO
+  * [ ] push_upgrade: bool - whether the factory should submit upgrade proposals whenever new compatible release is available (This could be moved to being an automatic upgrade + migration directly, but I think using the proposal flow keeps the DAO informed and in control.)
+  * [ ] auto_upgrade: bool - would allow the factory to maintain & push releases to a DAO without proposal flow. Def not a fan, but presenting as a possibility to discuss.
+* [ ] Releases Data:
   * [ ] code_hash
   * [ ] semver, as `Vec<u8>: [1,0,0]`
   * [ ] contract code bytes (the deployed source code)
@@ -20,6 +24,12 @@
 5. Lock the contract/DAO until DAO upgrade + migration is done. 
 6. Complete any/all migrate steps (can be triggered by owner, or approved signer -- IE: Croncat). 
 7. Migration completion includes unlocking DAO and allowing continuation of all other functions.
+
+### Factory Upgrade Proposal: (Possible flow)
+This would be used for DAOs that configure their preference of being automatically upgraded. (If that is even feasible :P)
+1. New release is approved by Factory DAO council
+2. Factory would iterate over DAO preferences (only DAOs that have opted in) and submit upgrade proposals
+3. Upgrade flow happens when DAO approves the upgrade.
 
 ### Backward compatibility Questions:
   * [ ] Old contracts, how do they opt-in for upgrades? (Registry could keep track of ALL DAOs because Each dao could lie about its version unless code_hash was exposed)
