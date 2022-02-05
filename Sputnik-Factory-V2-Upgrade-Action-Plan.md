@@ -121,15 +121,15 @@ There will only be 2 versions available to begin once the factory is upgrades. T
 ```json
 [
   [
-    'FBSVNx98eQMFaNfu686bVqpaBCCw7iPRL9Pn3EbYrLPk',
-    { version: 'v3', commit_id: 'no data', changelog_url: null }
+    "FBSVNx98eQMFaNfu686bVqpaBCCw7iPRL9Pn3EbYrLPk",
+    { "version": "v3", "commit_id": "no data", "changelog_url": null }
   ],
   [
-    'ZGdM2TFdQpcXrxPxvq25514EViyi9xBSboetDiB3Uiq',
+    "ZGdM2TFdQpcXrxPxvq25514EViyi9xBSboetDiB3Uiq",
     {
-      version: 'v2',
-      commit_id: 'c2cf1553b070d04eed8f659571440b27d398c588',
-      changelog_url: null
+      "version": "v2",
+      "commit_id": "c2cf1553b070d04eed8f659571440b27d398c588",
+      "changelog_url": null
     }
   ]
 ]
@@ -146,42 +146,57 @@ _NOTE: The response payload will also contain different data depending on the cu
 </p>
 </details>
 
-### 3. Factory Deployment
+### 3. Factory Testnet Deployment
 
 <details>
-<summary>A. Testnet Deployment</summary>
+<summary>A. Deployment checklist</summary>
 <p>
-Thigns
+
+* [ ] Create 1 or 2 demo DAOs that can be upgraded upon factory upgrade
+* [ ] Compile Latest Factory
+* [ ] Deploy Factory to: `sputnikv2.testnet`
+* [ ] Check that factory basic methods are fine
+* [ ] Get a current DAO source code & store as `.wasm` file
+* [ ] Submit source code as a new stored version in factory
+* [ ] Submit metadata recording the version, code_hash & commit_id
 </p>
 </details>
 
 <details>
-<summary>A. Testnet Tests & Confirmation</summary>
+<summary>B. Tests & Confirmation checklist</summary>
 <p>
-Thigns
+
+* [ ] Confirm 2 versions exist in factory
+* [ ] Confirm list of DAOs
+* [ ] Confirm factory can create a new DAO
+* [ ] Check basics factory methods
+</p>
+</details>
+
+### 4. Factory Mainnet Deployment
+
+<details>
+<summary>A. Deployment checklist</summary>
+<p>
+
+* [ ] Create 1 or 2 demo DAOs that can be upgraded upon factory upgrade
+* [ ] Compile Latest Factory
+* [ ] Deploy Factory to: `sputnik-dao.near`
+* [ ] Check that factory basic methods are fine
+* [ ] Get a current DAO source code & store as `.wasm` file
+* [ ] Submit source code as a new stored version in factory
+* [ ] Submit metadata recording the version, code_hash & commit_id
 </p>
 </details>
 
 <details>
-<summary>A. Mainnet Deployment</summary>
+<summary>B. Tests & Confirmation checklist</summary>
 <p>
-Thigns
-</p>
-</details>
 
-### 4. Factory Testing & QA
-
-<details>
-<summary>A. Testing Steps</summary>
-<p>
-Thigns
-</p>
-</details>
-
-<details>
-<summary>A. Other QA Steps</summary>
-<p>
-Thigns
+* [ ] Confirm 2 versions exist in factory
+* [ ] Confirm list of DAOs
+* [ ] Confirm factory can create a new DAO
+* [ ] Check basics factory methods
 </p>
 </details>
 
@@ -199,53 +214,38 @@ The 2 week clock will begin once the V3 Factory has been deployed to mainnet.
 ### 6. Governance Contract Deployment (AKA DAO V3)
 
 <details>
-<summary>A. Testnet Build</summary>
+<summary>A. Testnet Checklist</summary>
 <p>
-Thigns
+
+* [ ] Compile Latest Sputnik2
+* [ ] Deploy Sputnik2 `.wasm` file to Factory: `sputnikv2.near`
+* [ ] Submit metadata recording the version, code_hash & commit_id
+* [ ] Confirm the new version exists in factory, v3 with commit id `596f27a649c5df3310e945a37a41a957492c0322` and hash `GUMFKZP6kdLgy3NjKy1EAkn77AfZFLKkj96VAgjmHXeS`
+* [ ] Confirm factory can create a new DAO
+* [ ] Check basics DAO methods, add member, payout proposal, etc.
 </p>
 </details>
 
 <details>
-<summary>A. Testnet Code Deployment</summary>
+<summary>B. Mainnet Checklist</summary>
 <p>
-Thigns
-</p>
-</details>
 
-<details>
-<summary>A. Testnet DAO Upgrade Flow Test</summary>
-<p>
-Thigns
-</p>
-</details>
-
-<details>
-<summary>A. Testnet DAO Tests & QA (Post-Upgrade)</summary>
-<p>
-Thigns
-</p>
-</details>
-
-<details>
-<summary>A. Mainnet Build</summary>
-<p>
-Thigns
-</p>
-</details>
-
-<details>
-<summary>A. Mainnet Code Deployment</summary>
-<p>
-Thigns
+* [ ] Compile Latest Sputnik2
+* [ ] Deploy Sputnik2 `.wasm` file to Factory: `sputnik-dao.near`
+* [ ] Submit metadata recording the version, code_hash & commit_id
+* [ ] Confirm the new version exists in factory, v3 with commit id `596f27a649c5df3310e945a37a41a957492c0322` and hash `GUMFKZP6kdLgy3NjKy1EAkn77AfZFLKkj96VAgjmHXeS`
+* [ ] Confirm factory can create a new v3 DAO
 </p>
 </details>
 
 ### 7. Governance Contract Testing & QA
 
 <details>
-<summary>A. Mainnet Code Tests</summary>
+<summary>A. Mainnet Test V3 Checklist</summary>
 <p>
-Thigns
+NOTE: This is the list of all features for happy path. These tests will confirm all functionality of a DAO are in working order. This does not test upgrade, as that will happen in next step.
+
+* [ ] Check basics DAO methods, add member, payout proposal, etc.
 </p>
 </details>
 
@@ -254,48 +254,91 @@ Thigns
 <details>
 <summary>A. Mainnet Demo DAO Upgrade Flow Test</summary>
 <p>
-Thigns
+
+* [ ] Using a Demo DAO, create an "UpgradeSelf" proposal that uses v3 code hash
+* [ ] Majority of council will need to approve the upgrade proposal
+* [ ] Once the proposal is approved, check that there wasn't a failed transaction
 </p>
 </details>
 
 <details>
-<summary>A. Mainnet Demo DAO Tests & QA (Post-Upgrade)</summary>
+<summary>B. Mainnet Demo DAO Tests & QA (Post-Upgrade)</summary>
 <p>
-Thigns
+NOTE: TODO: need list of tests
+
+* [ ] TODO:
 </p>
 </details>
 
 ### 9. DAO Upgrade Proposal Client Integration Rollout (Astro, etc)
 
 <details>
-<summary>A. Client DAO Owner Upgrade UI/UX</summary>
+<summary>Client DAO Owner Upgrade UI/UX</summary>
 <p>
-Thigns: Creating a web experience helping DAO owners propose upgrades
+
+All clients (Astro, Sputnik v2) UI needs a helpful upgrade flow with messaging to help DAO council to create an upgrade proposal. This should consist of 3 pieces:
+1. A notice to the DAO if there is an available upgrade, with a link to creating an upgrade proposal
+2. A UI for creating the upgrade proposal
+3. A success message if the upgrade proposal was sent, or had an error of some kind
+</p>
+</details>
+
+<details>
+<summary>Client Messaging Samples</summary>
+<p>
+
+Here are some sample messages that can be used in client UI:
+
+```
+Title: 
+Description: 
+```
+
+```
+Title: 
+Description: 
+```
 </p>
 </details>
 
 ### 10. Community Announcements
 
 <details>
-<summary>A. Gov Forum & Blog Post</summary>
+<summary>Gov Forum & Blog Post</summary>
 <p>
-Thigns
+
+**Gov.near.org Forum Post**
+Sputnik core team will create a post announcing this upgrade process, and how each DAO will be able to upgrade to the latest DAO code. This post will give a little background about what the changes will be, the action steps a DAO council will need to take and a roadmap for future upgrade process.
+
+**Blog Post**
+Sputnik core team & Near Foundation will collaborate on a blog post announcing the DAO upgrades, to help the greater community awareness on this innovative step. This post will help address issues & concerns pertaining to the greater community. It will also list how general public can help get involved and start a new V3 DAO.
+</p>
+</details>
+
+### 11. Guide: How to upgrade your DAO
+
+<details>
+<summary>For DAO Council Members</summary>
+<p>
+
+If you are a DAO member with the ability to submit new proposals, specifically "UpgradeSelf" proposals, this guide is for you. Note, these steps may change, however it will give you an idea of how to proceed.
+
+1. Go to [Astro](https://astrodao.com) and go to your DAO.
+2. Find the settings page of your DAO, and look for info about the DAO version.
+3. If your DAO shows the version "v2", you need an upgrade! 
+4. Find a button for "Upgrade DAO", OR submit an "UpgradeSelf" proposal.
 </p>
 </details>
 
 <details>
-<summary>B. Client Announcement Messaging</summary>
+<summary>For DAO Community</summary>
 <p>
-Thigns: Assisting DAO owners understand when they can upgrade
-</p>
-</details>
 
-### 11. DAO Upgrade Proposal Approval & Deployment
+If you are a DAO community member that doesn't have the ability to submit proposals but notice that your DAO needs an upgrade, here's a few ways you can help get the DAO upgraded:
 
-<details>
-<summary>A. Release UI/UX For DAO Upgrades</summary>
-<p>
-Thigns
+1. Send a message to your DAO council members, alerting them the upgrade is available.
+2. Submit a poll to your DAO to check if the community agrees the upgrade should happen.
+3. Confirm that your DAO is capable of upgrading (Make sure it is v2, not v1). You will know it cannot be upgraded if your DAO has an account with `.sputnikdao.near`.
 </p>
 </details>
 
