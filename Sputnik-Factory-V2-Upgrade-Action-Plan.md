@@ -68,7 +68,7 @@ The upgrade process will require a very rigid procedure order:
 
 _NOTE: Each owner has been tagged for quick reference of responsibilities in order._
 
-## Upgrade Process
+## Upgrade Process Action Items
 
 ### 0. **[Complete]** Upgrade Factory Development
 
@@ -114,14 +114,56 @@ Upon audit completion, results should be submitted directly to the core developm
 <details>
 <summary>A. Version Interface Support</summary>
 <p>
-Thigns
+Upon standards acceptance of the new Factory versioning data, all clients should be ready to integrate a way for DAO users to know which version their DAO contract code is.
+
+There will only be 2 versions available to begin once the factory is upgrades. The following code snippet shows the data sample:
+
+```json
+[
+  [
+    'FBSVNx98eQMFaNfu686bVqpaBCCw7iPRL9Pn3EbYrLPk',
+    { version: 'v3', commit_id: 'no data', changelog_url: null }
+  ],
+  [
+    'ZGdM2TFdQpcXrxPxvq25514EViyi9xBSboetDiB3Uiq',
+    {
+      version: 'v2',
+      commit_id: 'c2cf1553b070d04eed8f659571440b27d398c588',
+      changelog_url: null
+    }
+  ]
+]
+```
+
+This can be retrieved using the following command (once the factory has been deployed)
+
+```bash
+NEAR_ENV=mainnet near view sputnik-dao.near get_contracts_metadata
+```
+
+_NOTE: This could change, please connect with development team prior to implementation!_
+_NOTE: The response payload will also contain different data depending on the current step in the upgrade process._
 </p>
 </details>
 
 ### 3. Factory Deployment
 
 <details>
-<summary>A. Title</summary>
+<summary>A. Testnet Deployment</summary>
+<p>
+Thigns
+</p>
+</details>
+
+<details>
+<summary>A. Testnet Tests & Confirmation</summary>
+<p>
+Thigns
+</p>
+</details>
+
+<details>
+<summary>A. Mainnet Deployment</summary>
 <p>
 Thigns
 </p>
@@ -130,7 +172,14 @@ Thigns
 ### 4. Factory Testing & QA
 
 <details>
-<summary>A. Title</summary>
+<summary>A. Testing Steps</summary>
+<p>
+Thigns
+</p>
+</details>
+
+<details>
+<summary>A. Other QA Steps</summary>
 <p>
 Thigns
 </p>
@@ -142,13 +191,50 @@ Thigns
 <summary>A. 2 Week Period of Mainnet Testing</summary>
 <p>
 Using a cooloff window for testing in mainnet without rolling out upgrades to DAO contracts will help mitigate any exploits or data corruption pre-maturely. It will help ensure all stakeholders are in lock-step approving next phase of upgrades safely.
+
+The 2 week clock will begin once the V3 Factory has been deployed to mainnet.
 </p>
 </details>
 
 ### 6. Governance Contract Deployment (AKA DAO V3)
 
 <details>
-<summary>A. Title</summary>
+<summary>A. Testnet Build</summary>
+<p>
+Thigns
+</p>
+</details>
+
+<details>
+<summary>A. Testnet Code Deployment</summary>
+<p>
+Thigns
+</p>
+</details>
+
+<details>
+<summary>A. Testnet DAO Upgrade Flow Test</summary>
+<p>
+Thigns
+</p>
+</details>
+
+<details>
+<summary>A. Testnet DAO Tests & QA (Post-Upgrade)</summary>
+<p>
+Thigns
+</p>
+</details>
+
+<details>
+<summary>A. Mainnet Build</summary>
+<p>
+Thigns
+</p>
+</details>
+
+<details>
+<summary>A. Mainnet Code Deployment</summary>
 <p>
 Thigns
 </p>
@@ -157,7 +243,7 @@ Thigns
 ### 7. Governance Contract Testing & QA
 
 <details>
-<summary>A. Title</summary>
+<summary>A. Mainnet Code Tests</summary>
 <p>
 Thigns
 </p>
@@ -166,7 +252,14 @@ Thigns
 ### 8. DAO Upgrade Proposals Testing
 
 <details>
-<summary>A. Title</summary>
+<summary>A. Mainnet Demo DAO Upgrade Flow Test</summary>
+<p>
+Thigns
+</p>
+</details>
+
+<details>
+<summary>A. Mainnet Demo DAO Tests & QA (Post-Upgrade)</summary>
 <p>
 Thigns
 </p>
@@ -175,9 +268,9 @@ Thigns
 ### 9. DAO Upgrade Proposal Client Integration Rollout (Astro, etc)
 
 <details>
-<summary>A. Title</summary>
+<summary>A. Client DAO Owner Upgrade UI/UX</summary>
 <p>
-Thigns
+Thigns: Creating a web experience helping DAO owners propose upgrades
 </p>
 </details>
 
@@ -190,10 +283,17 @@ Thigns
 </p>
 </details>
 
+<details>
+<summary>B. Client Announcement Messaging</summary>
+<p>
+Thigns: Assisting DAO owners understand when they can upgrade
+</p>
+</details>
+
 ### 11. DAO Upgrade Proposal Approval & Deployment
 
 <details>
-<summary>A. Title</summary>
+<summary>A. Release UI/UX For DAO Upgrades</summary>
 <p>
 Thigns
 </p>
