@@ -112,7 +112,7 @@ Upon audit completion, results should be submitted directly to the core developm
 ### 2. Client Preparedness
 
 <details>
-<summary>A. Version Interface Support</summary>
+<summary>Version Interface Support</summary>
 <p>
 Upon standards acceptance of the new Factory versioning data, all clients should be ready to integrate a way for DAO users to know which version their DAO contract code is.
 
@@ -203,7 +203,7 @@ _NOTE: The response payload will also contain different data depending on the cu
 ### 5. Factory Cooloff (2 weeks)
 
 <details>
-<summary>A. 2 Week Period of Mainnet Testing</summary>
+<summary>2 Week Period of Mainnet Testing</summary>
 <p>
 Using a cooloff window for testing in mainnet without rolling out upgrades to DAO contracts will help mitigate any exploits or data corruption pre-maturely. It will help ensure all stakeholders are in lock-step approving next phase of upgrades safely.
 
@@ -214,7 +214,7 @@ The 2 week clock will begin once the V3 Factory has been deployed to mainnet.
 ### 6. Governance Contract Deployment (AKA DAO V3)
 
 <details>
-<summary>A. Testnet Checklist</summary>
+<summary>Testnet Checklist</summary>
 <p>
 
 * [ ] Compile Latest Sputnik2
@@ -227,7 +227,7 @@ The 2 week clock will begin once the V3 Factory has been deployed to mainnet.
 </details>
 
 <details>
-<summary>B. Mainnet Checklist</summary>
+<summary>Mainnet Checklist</summary>
 <p>
 
 * [ ] Compile Latest Sputnik2
@@ -241,11 +241,13 @@ The 2 week clock will begin once the V3 Factory has been deployed to mainnet.
 ### 7. Governance Contract Testing & QA
 
 <details>
-<summary>A. Mainnet Test V3 Checklist</summary>
+<summary>Mainnet Test V3 Checklist</summary>
 <p>
 NOTE: This is the list of all features for happy path. These tests will confirm all functionality of a DAO are in working order. This does not test upgrade, as that will happen in next step.
 
-* [ ] Check basics DAO methods, add member, payout proposal, etc.
+* [ ] Check basic DAO view methods
+* [ ] Add member
+* [ ] Payout proposal, etc.
 </p>
 </details>
 
@@ -264,9 +266,21 @@ NOTE: This is the list of all features for happy path. These tests will confirm 
 <details>
 <summary>B. Mainnet Demo DAO Tests & QA (Post-Upgrade)</summary>
 <p>
-NOTE: TODO: need list of tests
+NOTE: List of all features needed to test successful upgrade from v2 to v3. Does not cover **all** cases, but focusses on backward compatibility checks.
 
-* [ ] TODO:
+* [ ] Create DAO with default policy
+* [ ] Add Member to council
+* [ ] Remove Member to council
+* [ ] Approve Proposal
+* [ ] Reject Proposal
+* [ ] Remove Proposal
+* [ ] Update Policy - ChangePolicy
+* [ ] Submit Payout (Transfer NEAR) proposal
+* [ ] Submit Payout (Transfer Fungible Token) proposal
+* [ ] Submit FunctionCall proposal
+* [ ] Submit SetStakingContract proposal
+* [ ] Submit AddBounty proposal
+* [ ] Submit BountyDone proposal
 </p>
 </details>
 
@@ -289,14 +303,16 @@ All clients (Astro, Sputnik v2) UI needs a helpful upgrade flow with messaging t
 
 Here are some sample messages that can be used in client UI:
 
+For recent version releases:
 ```
-Title: 
-Description: 
+Title: "An Upgrade Is Available For Your DAO"
+Description: "Click the Propose Upgrade button to start the upgrade process. Once your DAO has approved the proposal, your DAO will get immediately upgraded."
 ```
 
+For DAOs that do not upgrade for a while:
 ```
-Title: 
-Description: 
+Title: "Your DAO is out of date, please upgrade!"
+Description: "Your DAO can be upgraded to the latest version, please click Propose Upgrade to get started. Upon approval, your DAO will have the latest version and support all new features."
 ```
 </p>
 </details>
@@ -308,9 +324,11 @@ Description:
 <p>
 
 **Gov.near.org Forum Post**
+
 Sputnik core team will create a post announcing this upgrade process, and how each DAO will be able to upgrade to the latest DAO code. This post will give a little background about what the changes will be, the action steps a DAO council will need to take and a roadmap for future upgrade process.
 
 **Blog Post**
+
 Sputnik core team & Near Foundation will collaborate on a blog post announcing the DAO upgrades, to help the greater community awareness on this innovative step. This post will help address issues & concerns pertaining to the greater community. It will also list how general public can help get involved and start a new V3 DAO.
 </p>
 </details>
