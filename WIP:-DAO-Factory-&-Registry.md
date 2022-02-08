@@ -1,9 +1,4 @@
 ## Registry
-* [ ] Registry of all DAO factories (See notes below)
-* [ ] Registry of DAO Preferences (Optional)
-  * [ ] account_id - the DAO
-  * [ ] push_upgrade: bool - whether the factory should submit upgrade proposals whenever new compatible release is available (This could be moved to being an automatic upgrade + migration directly, but I think using the proposal flow keeps the DAO informed and in control.)
-  * [ ] auto_upgrade: bool - would allow the factory to maintain & push releases to a DAO without proposal flow. Def not a fan, but presenting as a possibility to discuss.
 * [ ] Releases Data:
   * [ ] code_hash
   * [ ] semver, as `Vec<u8>: [1,0,0]`
@@ -15,6 +10,22 @@
     * [ ] commit_id
     * [ ] changelog_url
     * [ ] types - export an "ABI" that can both serve as methods list + arguments, that contracts could interpret as well as clients could bootstrap within their apps. See: https://github.com/DA0-DA0/dao-contracts/tree/main/types
+
+```rust
+pub struct DaoContractMetadata {
+    // version of the DAO contract code
+    // Example: [3,0,0]
+    pub version: [u8; 3],
+    // commit id of https://github.com/near-daos/sputnik-dao-contract
+    // representing a snapshot of the code that generated the wasm
+    // Example: "c2cf1553b070d04eed8f659571440b27d398c588"
+    pub commit_id: String,
+    // if available, url to the changelog to see the changes introduced in this version
+    // Example: https://github.com/near-daos/sputnik-dao-contract/releases/tag/2.0.0
+    pub changelog_url: Option<String>,
+}
+```
+
 
 ### New Upgrade Proposal: (Possible flow)
 1. Pulls list from registry, allows an owner or designated acceptable council group to query the list of compatible versions to upgrade and migrate to. 
