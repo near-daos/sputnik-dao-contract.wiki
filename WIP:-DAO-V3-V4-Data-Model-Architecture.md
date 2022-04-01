@@ -1,3 +1,5 @@
+> NOTE: The following is implementation examples for discussion on future models for DAOs
+
 ## DAO Registry Example
 ```rust
 // This is just extending the normal dao data, allowing registries to offload logic & state
@@ -42,5 +44,18 @@ pub struct Proposal {
     pub proofs: UnorderedMap<ProofHash, Proof>,
     /// metadata, allowing extensions or other innovations
     pub metadata: Vec<u8>,
+}
+```
+
+
+## Governance Module Example
+```rust
+// no state please, math only
+// no owners allowed, confirm no access keys before use
+pub trait Governance {
+  /// Implements a function that call tally a set of data, returning the collated value
+  pub fn compute(&self, input: Base64VecU8) -> PromiseOrValue<Base64VecU8>;
+  /// hash function specifies a unique hash method allowing entity to compute the hash they need to attribute their vote proof to submittee without collisions
+  pub fn proof_hash(&self, origin: AccountId, kind: String, nonce: U128, salt: Option<String>) -> CryptoHash;
 }
 ```
