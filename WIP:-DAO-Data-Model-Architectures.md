@@ -15,6 +15,8 @@ pub struct DAOContract {
 
 
 ## DAO Proposal Data
+NOTE: this would utilize the "VersionedProposal" setup, adding a new version
+
 ```rust
 pub struct Proposal {
 // ---- ORIGINAL UNCHANGING ----------------------------
@@ -36,13 +38,10 @@ pub struct Proposal {
 // ---- NEW PROPOSAL DATA ----------------------------
     /// The module used to compute data against
     pub governance_module: AccountId,
-    /// Set of actions on which proposals that this role is allowed to execute.
-    pub permissions: UnorderedSet<Policy>,
-    /// For each proposal kind, defines voting policy.
-    pub vote_policy: HashMap<String, VotePolicy>,
     /// Proofs are votes with a more discrete / flexible payload the math modules can utilize
-    pub proofs: UnorderedMap<ProofHash, Proof>,
+    pub proofs: UnorderedSet<Proof>,
     /// metadata, allowing extensions or other innovations
+    /// NOTE: This should allow URIs to IPFS docs or other proposal data needed for governance decisions
     pub metadata: Vec<u8>,
 }
 ```
@@ -54,7 +53,7 @@ pub struct Proposal {
 // no owners allowed, confirm no access keys before use
 pub trait Governance {
   /// Implements a function that call tally a set of data, returning the collated value
-  pub fn compute(&self, input: Base64VecU8) -> PromiseOrValue<Base64VecU8>;
+  pub fn compute(&self, proofs: Base64VecU8) -> PromiseOrValue<Base64VecU8>;
   /// hash function specifies a unique hash method allowing entity to compute the hash they need to attribute their vote proof to submittee without collisions
   pub fn proof_hash(&self, origin: AccountId, kind: String, nonce: U128, salt: Option<String>) -> CryptoHash;
 }
