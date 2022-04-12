@@ -109,8 +109,7 @@ impl Governance {
     });
 
     // Compute latest winning index
-    let mut max: u128;
-    outcome.totals.iter().max();
+    let max: u128 = outcome.totals.iter().max();
     outcome.winning_index = Some(outcome.totals.iter().position(|&x| x == max));
 
     PromiseOrValue::Value(Base64VecU8::from(outcome.to_string()))
