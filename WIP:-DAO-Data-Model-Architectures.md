@@ -39,7 +39,9 @@ pub struct Proposal {
     /// The module used to compute data against
     pub governance_module: AccountId,
     /// Proofs are votes with a more discrete / flexible payload the math modules can utilize
-    pub proofs: UnorderedSet<Proof>,
+    pub ballots: UnorderedSet<Ballot>,
+    /// Computed index-based tally totals
+    pub outcome: Outcome,
     /// metadata, allowing extensions or other innovations
     /// NOTE: This should allow URIs to IPFS docs or other proposal data needed for governance decisions
     pub metadata: Vec<u8>,
@@ -53,8 +55,65 @@ pub struct Proposal {
 // no owners allowed, confirm no access keys before use
 pub trait Governance {
   /// Implements a function that call tally a set of data, returning the collated value
-  pub fn compute(&self, proofs: Base64VecU8) -> PromiseOrValue<Base64VecU8>;
-  /// hash function specifies a unique hash method allowing entity to compute the hash they need to attribute their vote proof to submittee without collisions
-  pub fn proof_hash(&self, origin: AccountId, kind: String, nonce: U128, salt: Option<String>) -> CryptoHash;
+  pub fn compute(&self, ballots: Base64VecU8) -> PromiseOrValue<Base64VecU8>;
+  /// hash function specifies a unique hash method allowing entity to compute the hash they need to attribute their vote ballot to submittee without collisions
+  // pub fn proof_hash(&self, origin: AccountId, kind: String, nonce: U128, salt: Option<String>) -> CryptoHash;
+}
+```
+
+
+## Outcome Spec
+```rust
+pub struct Outcome {
+  // NOTE: Needs to support balance level numbers in case votes are token weighted
+  // NOTE: Index is critical for computing tallies
+  /// flexible tallies computed by external module
+  totals: Vec<u128>,
+
+  /// Starts empty, until minimum threshold ballots is available
+  winning_index: Option<usize>,
+}
+```
+
+
+## Ballot Data Example
+```rust
+pub struct Ballot {
+  // NOTE: Needs to support balance level numbers in case votes are token weighted
+  // NOTE: Index is critical for computing tallies
+  weights: Vec<u128>,
+
+  // TODO: What else is needed here for other types of voting?
+}
+```
+
+----
+
+## Governance Module Demo: Simple Math Voting
+```rust
+struct Governance {}
+
+impl Governance {
+  /// Implements a function that call tally a set of data, returning the collated value
+  // NOTE: this is pseudo-code - completely untested note-style code for reference of ideas
+  pub fn compute(&self, ballots: &mut Base64VecU8) -> PromiseOrValue<Base64VecU8> {
+    // Extract the ballots
+    let all_proofs: Ballot = serde_json::de::from_slice(&ballots).expect("Bad thing");
+    let mut outcome = Outcome::default();
+
+    // Loop and tally 
+    all_proofs.iter().map(|(p, i)| {
+      // NOTE: This is where things can get completely custom.
+      // Could just do a simple tally, addition, multiplication - it is up to implementation requirements
+      outcome.totals[i] += p[i];
+    });
+
+    // Compute latest winning index
+    let mut max: u128;
+    outcome.totals.iter().max();
+    outcome.winning_index = outcome.totals.iter().position(|&x| x == max);
+
+    PromiseOrValue::Value(Base64VecU8::from(outcome.to_string()))
+  };
 }
 ```
