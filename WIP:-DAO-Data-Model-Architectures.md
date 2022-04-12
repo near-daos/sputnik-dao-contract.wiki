@@ -98,11 +98,11 @@ impl Governance {
   // NOTE: this is pseudo-code - completely untested note-style code for reference of ideas
   pub fn compute(&self, ballots: &mut Base64VecU8) -> PromiseOrValue<Base64VecU8> {
     // Extract the ballots
-    let all_proofs: Ballot = serde_json::de::from_slice(&ballots).expect("Bad thing");
+    let all_ballots: Ballot = serde_json::de::from_slice(&ballots).expect("Bad thing");
     let mut outcome = Outcome::default();
 
     // Loop and tally 
-    all_proofs.iter().map(|(p, i)| {
+    all_ballots.iter().map(|(p, i)| {
       // NOTE: This is where things can get completely custom.
       // Could just do a simple tally, addition, multiplication - it is up to implementation requirements
       outcome.totals[i] += p[i];
@@ -111,7 +111,7 @@ impl Governance {
     // Compute latest winning index
     let mut max: u128;
     outcome.totals.iter().max();
-    outcome.winning_index = outcome.totals.iter().position(|&x| x == max);
+    outcome.winning_index = Some(outcome.totals.iter().position(|&x| x == max));
 
     PromiseOrValue::Value(Base64VecU8::from(outcome.to_string()))
   };
