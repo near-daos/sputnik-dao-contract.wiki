@@ -49,6 +49,17 @@ pub struct Proposal {
 ```
 
 
+## New Proposal Kinds
+```rust
+pub enum ProposalKind {
+    /// Enable conviction weight decisions to trigger differing functions/actions, 
+    /// This will still only execute 1 proposal kind, however it allows the members 
+    /// to decide the path based on multiple choice (or similar)
+    IndexTriggeredActions(Vec<ProposalKind>),
+}
+```
+
+
 ## Governance Module Example
 ```rust
 // no state please, math only
