@@ -39,7 +39,8 @@ pub struct Proposal {
     /// The module used to compute data against
     pub governance_module: AccountId,
     /// Proofs are votes with a more discrete / flexible payload the math modules can utilize
-    pub ballots: UnorderedSet<Ballot>,
+    /// NOTE: Map allows for ballot edits up until proposal finalization time
+    pub ballots: UnorderedMap<AccountId, Ballot>,
     /// Computed index-based tally totals
     pub outcome: Outcome,
     /// metadata, allowing extensions or other innovations
@@ -60,30 +61,51 @@ pub enum ProposalKind {
 ```
 
 
-## Governance Module Example
+## Governance Module Interface
 ```rust
 // no state please, math only
 // no owners allowed, confirm no access keys before use
 pub trait Governance {
   /// Implements a function that call tally a set of data, returning the collated value
-  pub fn compute(&self, ballots: Base64VecU8) -> PromiseOrValue<Base64VecU8>;
-  /// hash function specifies a unique hash method allowing entity to compute the hash they need to attribute their vote ballot to submittee without collisions
-  // pub fn proof_hash(&self, origin: AccountId, kind: String, nonce: U128, salt: Option<String>) -> CryptoHash;
+  pub fn compute(&self, ballots: Base64VecU8) -> PromiseOrValue<Outcome>;
 }
 ```
 
 
 ## Outcome Spec
 ```rust
+pub enum OutcomeKind {
+  // For tracking [VoteApprove, VoteReject, VoteRemove]
+  LegacyVote,
+  // For tracking signaling based on dynamic length indexes
+  IndexWeighted,
+}
+
 pub struct Outcome {
+  kind: OutcomeKind,
+
   // NOTE: Needs to support balance level numbers in case votes are token weighted
   // NOTE: Index is critical for computing tallies
   /// flexible tallies computed by external module
   totals: Vec<u128>,
 
   /// Starts empty, until minimum threshold ballots is available
-  winning_index: Option<usize>,
+  finality_index: Option<usize>,
 }
+
+/// Examples:
+// v2 voting style, where totals is tallies for: [VoteApprove, VoteReject, VoteRemove]
+let vote_outcome = Outcome {
+  kind: OutcomeKind::LegacyVote,
+  totals: vec![12, 4, 1],
+  finality_index: None,
+};
+// votes are counted at indexes, can utilize many governance modules to arrive at these counts
+let indexed_outcome = Outcome {
+  kind: OutcomeKind::IndexWeighted,
+  totals: vec![1, 3, 19, 2],
+  finality_index: Some(2),
+};
 ```
 
 
@@ -94,11 +116,14 @@ pub struct Ballot {
   // NOTE: Index is critical for computing tallies
   weights: Vec<u128>,
 
-  // TODO: What else is needed here for other types of voting?
+  // Generic data
+  // Allows for special ballot features like commit+reveal payloads
+  // Data will ONLY be interpretable by the governance module
+  data: Option<Base64VecU8>
 }
 ```
 
-----
+# Module Examples
 
 ## Governance Module Demo: Simple Math Voting
 ```rust
@@ -107,7 +132,7 @@ struct Governance {}
 impl Governance {
   /// Implements a function that call tally a set of data, returning the collated value
   // NOTE: this is pseudo-code - completely untested note-style code for reference of ideas
-  pub fn compute(&self, ballots: &mut Base64VecU8) -> PromiseOrValue<Base64VecU8> {
+  pub fn compute(&self, ballots: &mut Base64VecU8) -> PromiseOrValue<Outcome> {
     // Extract the ballots
     let all_ballots: Ballot = serde_json::de::from_slice(&ballots).expect("Bad thing");
     let mut outcome = Outcome::default();
