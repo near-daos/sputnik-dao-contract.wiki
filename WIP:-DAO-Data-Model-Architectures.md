@@ -45,7 +45,7 @@ pub struct Proposal {
     pub outcome: Outcome,
     /// metadata, allowing extensions or other innovations
     /// NOTE: This should allow URIs to IPFS docs or other proposal data needed for governance decisions
-    pub metadata: Vec<u8>,
+    pub metadata: Option<Vec<u8>>,
 }
 ```
 
@@ -72,11 +72,39 @@ pub trait Governance {
 ```
 
 
+## Extension Module Interface
+```rust
+// allows state, can allow iterative compute triggered/paginated outside the vote cycles
+// owners allowed but highly discouraged, confirm no access keys before use
+// Extensions are awesome when additional state is needed for proposals.
+// Great usage will allow things like a cyclical proposal which includes a cooldown period
+// that allows a 7-day extra window (for example) which could incorporate arbitration to correct
+// a poor outcome, given some failure of governance or allowing 3rd party audit/weight post-vote.
+// It allows for governance to have a safety or insurance window for remediation
+// State-channel-like implementations should be the core of this type of module, however it could
+// get as complicated as handling active strategies on a DeFi protocol
+pub trait Extension {
+  /// All contextual data is submitted at proposal creation
+  /// Pre-vote state
+  pub fn prepare(&mut self, proposal_id: u128, config: Base64VecU8);
+  /// Implements a function that call tally a set of data, returning the collated value, including multi-computed values from state
+  /// Active-vote state
+  pub fn compute(&self, ballots: Base64VecU8) -> PromiseOrValue<Outcome>;
+  /// Post-processing & 
+  /// post-vote & pre-finalization state
+  pub fn fulfill(&mut self, proposal_id: u128, proposal: Proposal);
+  /// External actions based on proposal outcome data, after fulfill handles any additional vote-period closure
+  /// finalization state
+  pub fn finalize(&mut self, proposal_id: u128, proposal: Proposal);
+}
+```
+
+
 ## Outcome Spec
 ```rust
 pub enum OutcomeKind {
   // For tracking [VoteApprove, VoteReject, VoteRemove]
-  LegacyVote,
+  StdVote,
   // For tracking signaling based on dynamic length indexes
   IndexWeighted,
 }
@@ -96,7 +124,7 @@ pub struct Outcome {
 /// Examples:
 // v2 voting style, where totals is tallies for: [VoteApprove, VoteReject, VoteRemove]
 let vote_outcome = Outcome {
-  kind: OutcomeKind::LegacyVote,
+  kind: OutcomeKind::StdVote,
   totals: vec![12, 4, 1],
   finality_index: None,
 };
