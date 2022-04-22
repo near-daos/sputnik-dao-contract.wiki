@@ -180,3 +180,46 @@ impl Governance {
   };
 }
 ```
+
+## Extension Module Demo: Simple Math Voting
+```rust
+struct Extension {}
+
+impl Extension {
+  /// All contextual data is submitted at proposal creation
+  /// Pre-vote state
+  pub fn prepare(&mut self, proposal_id: u128, config: Base64VecU8) {
+    // TODO:
+  };
+  /// Implements a function that call tally a set of data, returning the collated value
+  // NOTE: this is pseudo-code - completely untested note-style code for reference of ideas
+  pub fn compute(&self, ballots: &mut Base64VecU8) -> PromiseOrValue<Outcome> {
+    // Extract the ballots
+    let all_ballots: Ballot = serde_json::de::from_slice(&ballots).expect("Bad thing");
+    let mut outcome = Outcome::default();
+
+    // Loop and tally 
+    all_ballots.iter().map(|(p, i)| {
+      // NOTE: This is where things can get completely custom.
+      // Could just do a simple tally, addition, multiplication - it is up to implementation requirements
+      outcome.totals[i] += p[i];
+    });
+
+    // Compute latest winning index
+    let max: u128 = outcome.totals.iter().max();
+    outcome.winning_index = Some(outcome.totals.iter().position(|&x| x == max));
+
+    PromiseOrValue::Value(Base64VecU8::from(outcome.to_string()))
+  };
+  /// Post-processing & 
+  /// post-vote & pre-finalization state
+  pub fn fulfill(&mut self, proposal_id: u128, proposal: Proposal) {
+    // TODO:
+  };
+  /// External actions based on proposal outcome data, after fulfill handles any additional vote-period closure
+  /// finalization state
+  pub fn finalize(&mut self, proposal_id: u128, proposal: Proposal) {
+    // TODO:
+  };
+}
+```
