@@ -16,6 +16,7 @@ pub struct DAOContract {
 
 ## DAO Proposal Data
 NOTE: this would utilize the "VersionedProposal" setup, adding a new version
+NOTE: Need to consider items brought up in: https://github.com/near-daos/sputnik-dao-contract/issues/161
 
 ```rust
 pub struct Proposal {
