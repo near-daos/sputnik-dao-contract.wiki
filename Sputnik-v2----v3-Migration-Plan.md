@@ -1,6 +1,3 @@
-# Sputnik v2 -> v3 Migration Plan
--------------------------------
-
 To do the following flows, you need:
 
 1. The V3 git tagged code "3.0.0" - https://github.com/near-daos/sputnik-dao-contract/releases/tag/3.0.0
